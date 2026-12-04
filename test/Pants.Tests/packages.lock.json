@@ -281,12 +281,6 @@
           "Microsoft.Extensions.DependencyInjection": "[11.0.0, )"
         }
       },
-      "Cntryl.Pants.Cli": {
-        "type": "Project",
-        "dependencies": {
-          "Cntryl.Pants.Core": "[1.0.0, )"
-        }
-      },
       "Cntryl.Pants.Core": {
         "type": "Project",
         "dependencies": {

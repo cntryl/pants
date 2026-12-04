@@ -1,5 +1,124 @@
 # Midge-to-Pants gap analysis
 
+## Current refresh — 2026-12-04
+
+- **Pants revision:** `8fcb4acae8d6d655fed351f0d221d80733b08e7b`
+- **Latest Midge update:** `v0.8.0`, `e6c374e0ba4295a7b3a16058f7977d6518ebb30a`
+- **Midge baseline:** 0.5.2 / FORMAT 9, `c684310d9d8ce8ecd1151c47151d4bea98b348cf`
+- **LSM spec:** `2376ba9ddc7a9dc55d5988babc3847089ea8d3e1`
+- **Current assessment:** Pants is behaviorally close to Midge for the
+  correctness and local-compatibility contracts that have been reviewed, but
+  full parity is not established. The largest remaining risks are unreviewed
+  Midge cases, incomplete native-provider and platform qualification,
+  unmeasured cross-engine performance, and a few caller-visible API differences.
+
+This refresh supersedes stale test counts and old CLI claims in the sections
+below. It is an audit conclusion, not a released compatibility certificate.
+
+### Headline by domain
+
+| Domain | Current conclusion | Primary residual gap |
+| --- | --- | --- |
+| Persisted format and local interop | Strongest area. FORMAT 9/SST V5, WAL, manifest, SST, codec, TTL, sequence and unsigned-cut paths have focused cross-engine and fixture evidence. | No exhaustive power-loss, publication-cut or overlapping-writer matrix. |
+| Transactions and runtime | Sequence allocation, snapshot/own-write visibility, LWW/conflict policies, assertions, TTL and grouped commit ownership have substantial executable evidence. | Queue saturation and admitted no-write timeout classification still differ; lifecycle cleanup is an explicit `.NET` contract. |
+| Storage and recovery | Recovery, manifest authority, WAL replay, SST admission, compaction repair, retained resources and local crash boundaries are extensively reviewed. | Multi-level cardinality, deep-trie, spill/corruption, symlink and all completion reorderings are not fully closed. |
+| Cloud authority and leases | Lease epoch, metadata authority, catalog retirement, conditional mutation, cloud read fencing and DDL ambiguity have strong local/simulated coverage. | Native AWS/Azure/GCS/OCI schedules, live ambiguity, deletion and takeover campaigns remain open. |
+| Cloud throughput | Orphan-SST collection is bounded and resumable; several provider controls and lease safeguards are integrated. | WAL upload is serial, not configurable for bounded concurrency/memory, and provider retry/checksum controls differ. |
+| Public product/API | Rich typed diagnostics, async/cancellation, DI, verification, backup and cloud preflight are meaningful Pants advantages. | Pants does not currently ship the Midge verification CLI; it has intentionally different lifecycle and backpressure contracts. |
+| Performance | A current-Midge point-read fixture and a Pants allocation before/after diagnostic exist. | No matched, repeated, idle-host cross-engine latency/throughput baseline establishes parity or superiority. |
+| Evidence quality | Broad local suites and FORMAT 9 cross-engine handoffs exist. | The historical per-test inventory is stale, and current Midge discovery is separate from executed Pants behavior evidence. |
+
+### Confirmed implementation and contract gaps
+
+1. **Cloud WAL publication is serial and unconfigurable.**
+   Pants awaits each provider upload and exact-byte readback before advancing.
+   Midge exposes bounded WAL upload concurrency and a memory budget. This is a
+   probable throughput/configuration gap, not yet a measured end-to-end loss.
+
+2. **Queue saturation does not match Midge's immediate stall contract.**
+   Pants waits for runtime queue capacity until timeout/cancellation, while
+   Midge can return `WriteStall` immediately. Applications that retry or alert
+   on `WriteStall` versus `Timeout` need an explicit contract decision.
+
+3. **Admitted no-write commit timeout classification is conservative.**
+   Pants may return `PantsCommitOutcomeUnknownException` for empty or
+   assertion-only admitted commits that time out or are canceled. Midge can
+   distinguish an unchanged persisted state from a write-bearing unknown outcome.
+
+4. **Undisposed transactions and scans remain caller-managed.**
+   `.NET` disposal preserves explicit resource ownership and is idiomatic for
+   `await using`, but it differs from Midge's drop-time snapshot and runtime
+   reaper semantics. Omitted disposal can pin storage and block shutdown.
+
+5. **Inherited cloud SSTs are conservatively retained.**
+   Pants does not reclaim predecessor SST identities until reader-liveness
+   evidence is sufficient. This avoids unsafe reclamation but may increase cloud
+   storage cost relative to Midge.
+
+6. **Provider tuning and receipt policy differ.**
+   Midge exposes retry count/base delay and randomized exponential backoff.
+   Pants uses fixed/deterministic retry behavior in the reviewed paths. Pants
+   verifies uploaded bytes through readback rather than trusting provider
+   checksum receipts. OCI session-token configuration is also less complete.
+
+7. **The verification product surface has moved to the library.**
+   The current worktree does not ship `Pants.Cli`; verification is exposed
+   through typed public outcomes and `VerifyPathAsync`/storage APIs. A stable
+   CLI or JSON serialization is needed if operator and process-level parity
+   is an explicit goal. The older Pants CLI and binary-parity mappings in this
+   repository are historical and must not be counted as current coverage.
+
+### Evidence gaps, ordered by risk
+
+| Priority | Gap | Required closure evidence |
+| --- | --- | --- |
+| P0 | Refresh the behavioral baseline | Re-resolve the 4,689-case Midge discovery set against current source and current Pants assertions; close or triage Rust-only, tooling-only and implementation-only cases. |
+| P0 | Complete cloud correctness qualification | Alternating writers, ambiguous provider effects, overlapping takeover, deletion, cache-loss, multi-region and native provider schedules for S3, Azure, GCS and OCI. |
+| P0 | Complete crash/power-loss qualification | Independent-process device-power and publication-cut campaigns across local and cloud modes; every completion/rejection ordering, not only named failpoints. |
+| P0 | Preserve authority under every read/GC schedule | Native successor reclamation with concurrent cached, range, in-flight and retained reads; exhaustively qualify liveness before relaxing inherited-SST retention. |
+| P1 | Establish comparative performance | Matched current Midge/Pants revisions, datasets, storage, durability, concurrency, cache state and measurement windows; repeated idle-host runs and direct ratios. |
+| P1 | Implement or decide queue/no-write contracts | Settle `WriteStall` versus timeout and empty/assertion-only commit receipts, then add focused RED/green behavior tests. |
+| P1 | Validate platform parity | macOS arm64 is not enough. Run the correctness suite and native interop matrix on supported Linux and Windows configurations. |
+| P1 | Complete storage/read-work parity | Close multi-level cardinality, deep-trie/entry-admission, symlink, cache-identity, split-transaction and unreviewed compaction-stream cases. |
+| P1 | Measure and tune cloud WAL publication | Use matched provider workloads, then decide bounded worker count, memory budget and backpressure behavior. |
+| P2 | Decide verification operator surface | Add or retain a CLI/JSON process surface only if it is a product requirement; otherwise document the public library contract clearly. |
+| P2 | Optimize provider configuration | Add configurable retry/backoff and supported checksum receipts only with typed provider guarantees and uncertainty handling. |
+| P2 | Close OCI/credential edge gaps | Confirm a real OCI static-session use case before changing the credential API. |
+
+### Pants advantages to preserve
+
+- Typed and internally consistent cloud failure taxonomy and preflight reporting.
+- Active lease watchdog, explicit lease-derived timing and cloud read fencing.
+- Strong resource-owned runtime and accounting ledgers.
+- Shared, bounded read resources and point-read allocation improvements.
+- Snapshot, TTL, family, WAL, SST and cloud recovery design aligned to FORMAT 9.
+- Public async/cancellation APIs, DI options, metrics, verification outcomes and
+  backup/restore surfaces that go beyond Midge's Rust-facing API.
+- Byte-level verification of uploaded local WAL/SST data through readback.
+
+### Recommended execution sequence
+
+1. **Reestablish the behavioral baseline at current source/heads.**
+   Reconcile Midge discovery and the old per-test JSON before using test-name
+   counts or aggregate suite totals as a parity measure.
+2. **Close P0 cloud and crash authority work.**
+   This is the highest data-loss and fencing risk. Keep implementation
+   changes behind focused failpoint/process regressions.
+3. **Settle caller-visible API contracts.**
+   Decide queue saturation and no-write commit timeout semantics before
+   implementing, because both change retry and reconciliation behavior.
+4. **Build matched performance qualification.**
+   Do not optimize against historical pins or mismatched benchmark names.
+   Establish baseline, regressions and ratios for named storage/durability/
+   concurrency workloads.
+5. **Finish provider/platform and CLI/product gaps.**
+   Add cloud concurrency/retry controls and a verification front end only
+   after the correctness and performance gates identify a concrete need.
+
+The 2026-11-04 local correctness and behavior checkpoints remain useful, but
+their scope is explicitly bounded to named macOS arm64, local/simulated/cloud
+and Sqrzl qualifications. They do not close the P0/P1 gaps above.
+
 - **Reviewed:** 2026-11-11
 - **Midge reference:** `main`, Midge 0.5.2, `c684310d9d8ce8ecd1151c47151d4bea98b348cf`
 - **Pants reference:** `55e89edf11f9bb95a608363537f63631008dc241` plus current .NET 11 and cloud orphan-GC worktree changes
@@ -119,21 +238,20 @@ Pants reports timeout before the command is admitted.
 Evidence: Midge `runtime/handle.rs`; Pants `Runtime/Internal/Actor.cs` and
 `OperationDeadline.cs`.
 
-### Pants classifies admitted no-write commit timeouts more conservatively
+### Admitted no-write commit timeouts use definite timeout/cancellation classes
 
-Pants reports `PantsCommitOutcomeUnknownException` for any admitted commit that
-times out or is canceled, including empty and assertion-only commits. Midge
-tracks whether the submission contains writes and reports an ordinary timeout
-when the transaction cannot have changed persisted state.
+Pants now limits `PantsCommitOutcomeUnknownException` to admitted commits that
+can persist mutations. Empty and assertion-only commits use an ordinary
+`PantsTimeoutException` for response timeout and `OperationCanceledException`
+for caller cancellation. Midge tracks whether the submission contains writes
+and avoids an unknown-write-outcome class when persisted state cannot change.
 
-This affects retry and reconciliation decisions. For empty commits, Pants can
-report an unknown outcome even though it admitted no mutation. For
-assertion-only commits, the successful assertion result may be uncertain, but
-the commit itself does not persist a write. This is a **high-confidence API
-classification difference**; deciding whether to narrow Pants's unknown
-classification is a product-contract choice.
+The assertion-only success state is still not reconciled if an assertion commit
+is canceled or times out, but there is no write that can create or replace a
+value. This **closes the high-confidence API classification gap**.
 
-Evidence: Pants `Runtime/Internal/Actor.cs` commit response handling; Midge
+Evidence: Pants `Runtime/Internal/Actor.cs` commit response handling and
+`PantsRuntimeResponseTimeoutTests`; Midge
 `runtime/handle.rs` and `docs/user-guides/transaction-durability-contract.md`.
 
 ### Undisposed transactions have different cleanup semantics
@@ -167,21 +285,14 @@ reader-liveness evidence sufficient to safely reclaim those objects.
 Evidence: `LsmSpecFormat9.md` and `Storage/Internal/LocalDiskStore.cs`; Midge
 `runtime/actors/gc.rs`.
 
-### Verification CLI output is less detailed in plain mode
+### Verification has no command-line front end
 
-Both projects ship `verify` commands. Pants's JSON output includes detailed
-verification counts, byte totals, and WAL recovery boundaries. In plain mode,
-Pants currently prints only health, authority, and manifest epoch; Midge prints
-additional manifest/SST counts, verified bytes/blocks, and WAL recovery counts.
-Midge help also documents exit codes while Pants help only lists usage.
+Midge ships a `midge verify` command. Pants does not ship a CLI: verification is
+exposed through the public outcome API (`PantsDatabase.VerifyPathOutcomeAsync`
+and `PantsStorageVerificationOutcomeKind`). Exposing a stable JSON serialization
+of that outcome is tracked in #305.
 
-This is a **low-severity operator diagnostics gap**. The source code shows
-matching JSON schema-version and verification-scope fields. The historical
-`MidgeBehaviorInventory.md` statement that Pants does not ship a product CLI is
-stale and should not guide current scope decisions.
-
-Evidence: `src/Pants.Cli/Program.cs`, `src/Pants.Cli/CommandLineParser.cs`, and
-Midge `src/bin/midge.rs`.
+Evidence: `src/Pants.Core/PantsDatabase.cs` and Midge `src/bin/midge.rs`.
 
 ### Smaller provider configuration and performance differences
 
