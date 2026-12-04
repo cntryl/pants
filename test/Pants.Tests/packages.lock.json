@@ -2,6 +2,18 @@
   "version": 2,
   "dependencies": {
     "net11.0": {
+      "Cntryl.Conventions.Analyzers": {
+        "type": "Direct",
+        "requested": "[1.0.4, )",
+        "resolved": "1.0.4",
+        "contentHash": "EZfjxye4Nv8NPpqwPQyLuQIobHH/TvGmQkkygmRbNRFF5pmUSdvUxHlXPgFa4xrh/+us//Bv+2We+1+FD4esrQ=="
+      },
+      "Cntryl.Conventions.CodeFixes": {
+        "type": "Direct",
+        "requested": "[1.0.4, )",
+        "resolved": "1.0.4",
+        "contentHash": "33RLGXoKyq5tVGDRXrblgDl35PEFot4NnlvdszoNjjqgl20turDKOO7W1+0WxT3Bht/uEbrArtNDhlfFiO1Tvg=="
+      },
       "Cntryl.Conventions.Testing.Analyzers": {
         "type": "Direct",
         "requested": "[1.0.1, )",
@@ -267,12 +279,6 @@
           "BenchmarkDotNet": "[0.15.8, )",
           "Cntryl.Pants.Core": "[1.0.0, )",
           "Microsoft.Extensions.DependencyInjection": "[11.0.0, )"
-        }
-      },
-      "Cntryl.Pants.Cli": {
-        "type": "Project",
-        "dependencies": {
-          "Cntryl.Pants.Core": "[1.0.0, )"
         }
       },
       "Cntryl.Pants.Core": {

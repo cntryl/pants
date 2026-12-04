@@ -3330,7 +3330,10 @@ sealed class Actor : IAsyncDisposable
             {
                 if (command.AbandonResponse(_options.RuntimeResponseTimeout))
                 {
-                    throw CreateRuntimeResponseTimeout(nameof(CommitAsync), requestId, true);
+                    throw CreateRuntimeResponseTimeout(
+                        nameof(CommitAsync),
+                        requestId,
+                        payload.Operations.Count != 0);
                 }
 
                 completion = await command.Task.ConfigureAwait(false);
@@ -3339,6 +3342,15 @@ sealed class Actor : IAsyncDisposable
             {
                 if (command.AbandonResponse(_options.RuntimeResponseTimeout))
                 {
+                    if (payload.Operations.Count == 0)
+                    {
+                        throw new OperationCanceledException(
+                            "The caller canceled after an empty or assertion-only commit was admitted. " +
+                            "No persisted mutation was submitted.",
+                            exception,
+                            cancellationToken);
+                    }
+
                     throw new PantsCommitOutcomeUnknownException(
                         "The caller canceled after the commit was admitted. The operation remains " +
                         "runtime-owned, its outcome is unknown, and it is not automatically safe to retry.",

@@ -66,8 +66,11 @@ public interface IPantsTransaction : IAsyncDisposable
 
     /// <summary>Commits the transaction with the requested durability.</summary>
     /// <remarks>
-    ///     If an admitted commit reports <see cref="PantsCommitOutcomeUnknownException"/>, it may
-    ///     still complete. Reconcile the database before retrying the mutation.
+    ///     Write-bearing commits may report <see cref="PantsCommitOutcomeUnknownException"/> after
+    ///     admission when cancellation or a response timeout prevents the caller from observing
+    ///     the final outcome. Reconcile the database before retrying that mutation.
+    ///     Empty and assertion-only commits use ordinary timeout or cancellation exceptions because
+    ///     they cannot persist a value or deletion.
     /// </remarks>
     ValueTask CommitAsync(
         PantsWriteOptions options,
