@@ -4,35 +4,35 @@
     "net11.0": {
       "Cntryl.Conventions.Analyzers": {
         "type": "Direct",
-        "requested": "[1.0.4, )",
-        "resolved": "1.0.4",
-        "contentHash": "EZfjxye4Nv8NPpqwPQyLuQIobHH/TvGmQkkygmRbNRFF5pmUSdvUxHlXPgFa4xrh/+us//Bv+2We+1+FD4esrQ=="
+        "requested": "[1.0.5, )",
+        "resolved": "1.0.5",
+        "contentHash": "n9rF8PnRWpela1Nbpi8vFp1b2iMNGr2o8vfVXVxIz8sv+EaxkYYHDPCZNyLjrYWvkErts5G4M0JEbQxNuEKBeg=="
       },
       "Cntryl.Conventions.CodeFixes": {
         "type": "Direct",
-        "requested": "[1.0.4, )",
-        "resolved": "1.0.4",
-        "contentHash": "33RLGXoKyq5tVGDRXrblgDl35PEFot4NnlvdszoNjjqgl20turDKOO7W1+0WxT3Bht/uEbrArtNDhlfFiO1Tvg=="
+        "requested": "[1.0.5, )",
+        "resolved": "1.0.5",
+        "contentHash": "xzG89HvQdBVnMV80ul2NTih4d3d1tAAPdozg/nycsNSqH+GoBSmqij/AcqFuuDyUDv2cdCNXkil/N9GKDWJaog=="
       },
       "Cntryl.Conventions.Testing.Analyzers": {
         "type": "Direct",
-        "requested": "[1.0.1, )",
-        "resolved": "1.0.1",
-        "contentHash": "JEKQ+MAFGZAAYVTIVzGVKbDlw72y4r0ytdj8kY1+AK4kMQayzrztir2KmdAA5P6wr69NZ/vJqM2djFh+ytOq9g=="
+        "requested": "[1.0.5, )",
+        "resolved": "1.0.5",
+        "contentHash": "LouTFKnyCo5A6lzkrpVSm/AuatyzaSn7RZ2FwAnmTpS8roxu8WEiHQ//1Ke1edr3uLccod/DO4pobOlqR5rSMQ=="
       },
       "Cntryl.Conventions.Testing.CodeFixes": {
         "type": "Direct",
-        "requested": "[1.0.1, )",
-        "resolved": "1.0.1",
-        "contentHash": "F5qxPb6EdKLTqn99JBbShripqVcqtiFn3lvVNbtzILFvvAIU9FM/ZiUx7BaPMGjrAOP8/YxxQ5PU+mSV5ovlVA=="
+        "requested": "[1.0.5, )",
+        "resolved": "1.0.5",
+        "contentHash": "YcbX5LQAntaqZzo/ibH5n29xL9cI86sCK67Bc8junJ5WEyFjZmt1KJQ8yxUG8T6JfBiCVUZqDj0QhkWInsUbvg=="
       },
       "Corvus.Text.Json.Validator": {
         "type": "Direct",
-        "requested": "[5.8.11, )",
-        "resolved": "5.8.11",
-        "contentHash": "dZHUP7dWJMmviCGpeD9Hl6rti5pSnQuAPUcrta434myaLqslxQfznGdBc6eqEXIo16hofyJ3xvRHxlbgNsO9Ew==",
+        "requested": "[5.8.12, )",
+        "resolved": "5.8.12",
+        "contentHash": "yXDiNmAw+6ycu0ss7xu7/xL5NUbyd2y0HnnHVBwSXzrxWkQkNq5asUH+FPmAgDAESHA7XXxV0zn6Htv4r8tcXQ==",
         "dependencies": {
-          "Corvus.Text.Json": "5.8.11"
+          "Corvus.Text.Json": "5.8.12"
         }
       },
       "coverlet.collector": {
@@ -97,8 +97,8 @@
       },
       "Corvus.Text.Json": {
         "type": "Transitive",
-        "resolved": "5.8.11",
-        "contentHash": "ZMEISriHVKN+F0beABLR55SCFDScFrCNQLD571n0PrhvsPPE0Sh5mtLpPOSDrgYA3uEQQ5895i+IxItDcUkiOA==",
+        "resolved": "5.8.12",
+        "contentHash": "B5aJHueyITHTh85+zy61ceTRXPm9PqZSAm+h5OiY5BvSXIzUY2Vj/StOnta2a20neaVcJumfQtmEXeEcA4ED+g==",
         "dependencies": {
           "Corvus.Regex.Ecma262": "1.0.15",
           "NodaTime": "3.3.1"

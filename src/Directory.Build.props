@@ -5,6 +5,7 @@
     <AssemblyName>Cntryl.$(MSBuildProjectName)</AssemblyName>
     <PackageId>$(AssemblyName)</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>branding/cntryl-cat-stack-black.png</PackageIcon>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/cntryl/pants</RepositoryUrl>
     <IsPackable>true</IsPackable>
@@ -12,5 +13,6 @@
 
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/"/>
+    <None Include="$(MSBuildThisFileDirectory)../branding/cntryl-cat-stack-black.png" Pack="true" PackagePath="branding/" Visible="false"/>
   </ItemGroup>
 </Project>
