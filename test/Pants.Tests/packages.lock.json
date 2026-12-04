@@ -28,11 +28,11 @@
       },
       "Corvus.Text.Json.Validator": {
         "type": "Direct",
-        "requested": "[5.8.12, )",
-        "resolved": "5.8.12",
-        "contentHash": "yXDiNmAw+6ycu0ss7xu7/xL5NUbyd2y0HnnHVBwSXzrxWkQkNq5asUH+FPmAgDAESHA7XXxV0zn6Htv4r8tcXQ==",
+        "requested": "[5.8.13, )",
+        "resolved": "5.8.13",
+        "contentHash": "bU/w/wqHsZ7HNThhpdvxKyWULjUW6hGo2yrQ1PCNr5mHemJPoTbYoYqo5ADkX8t1uPdj2pQfg6l7gVJskhGptQ==",
         "dependencies": {
-          "Corvus.Text.Json": "5.8.12"
+          "Corvus.Text.Json": "5.8.13"
         }
       },
       "coverlet.collector": {
@@ -97,8 +97,8 @@
       },
       "Corvus.Text.Json": {
         "type": "Transitive",
-        "resolved": "5.8.12",
-        "contentHash": "B5aJHueyITHTh85+zy61ceTRXPm9PqZSAm+h5OiY5BvSXIzUY2Vj/StOnta2a20neaVcJumfQtmEXeEcA4ED+g==",
+        "resolved": "5.8.13",
+        "contentHash": "BVwth0AcBMTwDZbwPIHtSnvn7kGAJCMU6C3NIJTvX5/T4VydZuRrvWbqonW1bSkHA3fA5C0AReGld046B33wjQ==",
         "dependencies": {
           "Corvus.Regex.Ecma262": "1.0.15",
           "NodaTime": "3.3.1"
