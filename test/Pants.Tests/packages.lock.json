@@ -16,9 +16,9 @@
       },
       "Cntryl.Conventions.Testing.Analyzers": {
         "type": "Direct",
-        "requested": "[1.0.5, )",
-        "resolved": "1.0.5",
-        "contentHash": "LouTFKnyCo5A6lzkrpVSm/AuatyzaSn7RZ2FwAnmTpS8roxu8WEiHQ//1Ke1edr3uLccod/DO4pobOlqR5rSMQ=="
+        "requested": "[1.0.6, )",
+        "resolved": "1.0.6",
+        "contentHash": "PhEJtr8wIfpoVb9N3b9E2TknplaPZsmJW1Rr269zqtQEkb8ogaoykZxaDAOwiaY14ez05V8L0t5FU/xZ+Pgdyw=="
       },
       "Cntryl.Conventions.Testing.CodeFixes": {
         "type": "Direct",
