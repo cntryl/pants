@@ -22,9 +22,9 @@
       },
       "Cntryl.Conventions.Testing.CodeFixes": {
         "type": "Direct",
-        "requested": "[1.0.5, )",
-        "resolved": "1.0.5",
-        "contentHash": "YcbX5LQAntaqZzo/ibH5n29xL9cI86sCK67Bc8junJ5WEyFjZmt1KJQ8yxUG8T6JfBiCVUZqDj0QhkWInsUbvg=="
+        "requested": "[1.0.6, )",
+        "resolved": "1.0.6",
+        "contentHash": "F2Pep3QDn4c/QaFI3ofuvgxI1S+CSNR83QWxx8CSakUKDJfK/0MiunCq+Ega6645QAguOnEF6c0d2ItAl1Z8Tg=="
       },
       "Corvus.Text.Json.Validator": {
         "type": "Direct",
