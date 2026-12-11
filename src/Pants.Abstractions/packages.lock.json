@@ -10,9 +10,9 @@
       },
       "Cntryl.Conventions.CodeFixes": {
         "type": "Direct",
-        "requested": "[1.0.5, )",
-        "resolved": "1.0.5",
-        "contentHash": "xzG89HvQdBVnMV80ul2NTih4d3d1tAAPdozg/nycsNSqH+GoBSmqij/AcqFuuDyUDv2cdCNXkil/N9GKDWJaog=="
+        "requested": "[1.0.6, )",
+        "resolved": "1.0.6",
+        "contentHash": "z4UXBZyaxkO8bEqwqPTrHLWd7WlcsuCpnOn9qlMpK0IWwnzM2U4HII1tQ42xX37i0dTjsp/ciWoE27wb2F0lfQ=="
       }
     }
   }
