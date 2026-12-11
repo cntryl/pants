@@ -4,9 +4,9 @@
     "net11.0": {
       "Cntryl.Conventions.Analyzers": {
         "type": "Direct",
-        "requested": "[1.0.5, )",
-        "resolved": "1.0.5",
-        "contentHash": "n9rF8PnRWpela1Nbpi8vFp1b2iMNGr2o8vfVXVxIz8sv+EaxkYYHDPCZNyLjrYWvkErts5G4M0JEbQxNuEKBeg=="
+        "requested": "[1.0.6, )",
+        "resolved": "1.0.6",
+        "contentHash": "w+9vp9VfbK3DfP6vZzQGQSL+7OaW7cE1WdZwnhjsfC6OL/h+MS0GKWG1SgqW2ARgidPtyA29mqQzMgLjfYTjNg=="
       },
       "Cntryl.Conventions.CodeFixes": {
         "type": "Direct",
